@@ -72,7 +72,7 @@ python -m http.server 8080
 | Wins required to win tournament | `WINNING_SCORE` constant in `script.js` |
 | Win / loss / tie taunts | `winTaunts`, `loseTaunts`, `tieMessages` arrays in `script.js` |
 | Colors and layout | `style.css` CSS variables and class rules |
-| Confetti style | `canvasConfetti(...)` calls inside `updateUI()` in `script.js` |
+| Confetti style | `launchConfetti(...)` calls inside `updateUI()` in `script.js` |
 
 ---
 

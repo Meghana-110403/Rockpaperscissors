@@ -58,6 +58,11 @@ const tieMessages = [
     "🌀 Stalemate! Try different move!"
 ];
 
+// Fire confetti; skipped if the CDN library didn't load, so the game keeps working
+function launchConfetti(options) {
+    if (typeof window.confetti === 'function') window.confetti(options);
+}
+
 // Helper: Update UI scores & progress
 function updateUI() {
     playerScoreEl.textContent = playerWins;
@@ -77,19 +82,19 @@ function updateUI() {
         fightAnnouncer.style.color = "#5a2a0a";
         
         // Celebration confetti
-        canvasConfetti({
+        launchConfetti({
             particleCount: 200,
             spread: 100,
             origin: { y: 0.6 },
             startVelocity: 20,
             colors: ['#ffd700', '#ffaa44', '#ff6600']
         });
-        canvasConfetti({
+        launchConfetti({
             particleCount: 100,
             spread: 130,
             origin: { y: 0.5, x: 0.3 }
         });
-        canvasConfetti({
+        launchConfetti({
             particleCount: 100,
             spread: 130,
             origin: { y: 0.5, x: 0.7 }
@@ -259,7 +264,7 @@ function resetTournament() {
     addHistoryEntry("🔄 TOURNAMENT RESET! First to 3 wins claims victory! 🔥", null);
     
     // small confetti pop for reset spirit
-    canvasConfetti({
+    launchConfetti({
         particleCount: 60,
         spread: 55,
         origin: { y: 0.7 },
